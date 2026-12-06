@@ -1,9 +1,14 @@
 #!/bin/sh
 set -e
 
+if [ -z "$APP_KEY" ]; then
+    export APP_KEY="base64:$(php -r 'echo base64_encode(random_bytes(32));')"
+fi
+
 if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ]; then
     mkdir -p /app/database
     touch /app/database/database.sqlite
+    chmod 666 /app/database/database.sqlite
 fi
 
 php artisan migrate --force
@@ -17,4 +22,4 @@ php artisan config:cache
 php artisan route:cache
 php artisan view:cache
 
-exec php artisan serve --host=0.0.0.0 --port="${PORT:-10000}"
+exec php artisan serve --host=0.0.0.0 --port="${PORT:-7860}"

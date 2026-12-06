@@ -18,9 +18,19 @@ COPY . .
 RUN composer dump-autoload --optimize --no-dev \
     && sed -i 's/\r$//' /app/docker/entrypoint.sh \
     && chmod +x /app/docker/entrypoint.sh \
-    && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
-    && chmod -R 775 storage bootstrap/cache
+    && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache database \
+    && chmod -R 777 storage bootstrap/cache database
 
-EXPOSE 10000
+ENV APP_NAME=PawBox \
+    APP_ENV=production \
+    APP_DEBUG=false \
+    LOG_CHANNEL=stderr \
+    DB_CONNECTION=sqlite \
+    SESSION_DRIVER=database \
+    CACHE_STORE=database \
+    QUEUE_CONNECTION=database \
+    PORT=7860
+
+EXPOSE 7860
 
 CMD ["/app/docker/entrypoint.sh"]

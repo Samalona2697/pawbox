@@ -1,3 +1,13 @@
+---
+title: PawBox
+emoji: 🐾
+colorFrom: red
+colorTo: yellow
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # PawBox: Pet Monthly Box (Laravel)
 
 Website langganan box bulanan untuk hewan peliharaan. Satu box berisi makanan, snack, mainan, dan pet care. Kalau pelanggan berlangganan 3 bulan, sistem otomatis menjadwalkan 3 pengiriman (satu per bulan) ke alamat pelanggan.
