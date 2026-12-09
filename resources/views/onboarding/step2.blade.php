@@ -25,10 +25,6 @@
 <div class="ob-nav">
     <a class="btn btn--xl btn--taupe" href="{{ route('onboarding', 1) }}"><x-icon name="arrow-left" width="24" height="24" /> Sebelumnya</a>
     <p><x-icon name="refresh" /> Bisa upgrade atau ganti paket kapan saja tanpa penalti biaya</p>
-    @if ($cart->package)
-        <a class="btn btn--xl btn--dark" href="{{ route('onboarding', 3) }}">Selanjutnya <x-icon name="arrow-right" class="arrow" width="24" height="24" /></a>
-    @else
-        <span class="btn btn--xl btn--dark is-disabled" title="Pilih paket dulu">Selanjutnya <x-icon name="arrow-right" width="24" height="24" /></span>
-    @endif
+    <a class="btn btn--xl btn--dark" href="{{ route('onboarding', 3) }}">Selanjutnya <x-icon name="arrow-right" class="arrow" width="24" height="24" /></a>
 </div>
 @endsection

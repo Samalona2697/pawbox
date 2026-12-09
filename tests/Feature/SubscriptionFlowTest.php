@@ -118,6 +118,12 @@ class SubscriptionFlowTest extends TestCase
         $user = $this->customer();
         $order = $this->subscribe($user, months: 3);
 
+        $this->get(route('payment.show', $order))
+            ->assertOk()
+            ->assertSee('Selesaikan Pembayaran')
+            ->assertSee('Memproses Pembayaran')
+            ->assertSee('Bayar Sekarang');
+
         $this->post(route('payment.pay', $order), ['method' => 'qris'])
             ->assertRedirect(route('payment.success', $order));
 
