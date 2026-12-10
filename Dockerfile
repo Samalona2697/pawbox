@@ -5,7 +5,7 @@ RUN apk add --no-cache \
     postgresql-dev \
     libzip-dev \
     oniguruma-dev \
-    && docker-php-ext-install pdo_sqlite pdo_pgsql mbstring zip bcmath pcntl
+    && docker-php-ext-install pdo_sqlite pdo_pgsql pdo_mysql mbstring zip bcmath pcntl
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
@@ -29,8 +29,8 @@ ENV APP_NAME=PawBox \
     SESSION_DRIVER=database \
     CACHE_STORE=database \
     QUEUE_CONNECTION=database \
-    PORT=7860
+    PORT=8080
 
-EXPOSE 7860
+EXPOSE 8080
 
 CMD ["/app/docker/entrypoint.sh"]
