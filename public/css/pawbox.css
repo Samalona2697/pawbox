@@ -363,7 +363,7 @@ ul, ol { margin: 0; }
 
 .landing-hero {
   position: relative;
-  margin: 20px auto 0; width: min(1170px, 100% - 48px);
+  margin: 20px auto 0; width: fit-content; max-width: calc(100% - 48px);
   border-radius: var(--r-lg); overflow: hidden;
   background: #f3e9d7;
   box-shadow: var(--sh-3), 0 0 0 1.5px var(--maroon);
